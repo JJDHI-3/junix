@@ -10,7 +10,7 @@
 
 This End User License Agreement ("EULA") governs your use of **this
 specific packaged distribution**, referred to herein as "JUNIX v0"
-(the "Distribution"), as assembled, renamed, and provided by Telebell Systems
+(the "Distribution"), as assembled, modified, and provided by Telebell Systems
 from ETNT.
 
 JUNIX v0 is a heavily moddified, locally-maintained copy of the historical UNIX

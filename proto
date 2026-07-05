@@ -19,6 +19,7 @@ dd           drwr- -1 4
 	ed       frwr- -1 bin/ed
 	cp       frwr- -1 bin/cp
 	uname    frwr- -1 bin/uname
+	chrm     frwr- -1 bin/chrm
         $
     ahr      drwr- 12
       system l----  3
@@ -35,7 +36,7 @@ dd           drwr- -1 4
       trysys.s     frwr- 12 trysys.s
       as.s 	   frwr- 12 as.s
       uname.s      frwr- 12 uname.s
-      ops.s        frwr- 12 ops.s
+      op.s         frwr- 12 op.s
       $
       $
 $

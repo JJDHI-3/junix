@@ -409,7 +409,7 @@ in: 0;0;0;0
 out: 0;0;0;0
 errmes: 077012
 chcom: <ch>
-ready: 043040
+ready: 0100040
 delim: 012
 system: <sy>; <st>; <em>; spsp: 040040
 nargp: narg-1
