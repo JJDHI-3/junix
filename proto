@@ -20,6 +20,13 @@ dd           drwr- -1 4
 	cp       frwr- -1 bin/cp
 	uname    frwr- -1 bin/uname
 	chrm     frwr- -1 bin/chrm
+	dskio    frwr- -1 bin/dskio
+	dsksav   frwr- -1 bin/dsksav
+	dskres   frwr- -1 bin/dskres
+	dsw      frwr- -1 bin/dsw
+	rm       frwr- -1 bin/rm
+	stat     frwr- -1 bin/stat
+	utm      frwr- -1 bin/utm
         $
     ahr      drwr- 12
       system l----  3

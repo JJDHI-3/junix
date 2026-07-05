@@ -12,7 +12,7 @@ BINDIR  = bin
 KERNEL = sop.s jun1.s jun2.s jun3.s jun4.s jun5.s jun6.s jun7.s jun8.s
 
 # ===== Userland binaries you currently build =====
-CMD = init sh ls cat as chmod chown cp uname chrm adm
+CMD = init sh ls cat as chmod chown cp uname chrm adm dsw rm stat utm
 
 # ===== Default =====
 all: dirs kernel boot.rim image.fs
@@ -29,6 +29,9 @@ a.out: $(KERNEL)
 boot.rim: sop.s jun0.s
 	$(AS) -f rim -o boot.rim sop.s jun0.s
 
+coldboot.rim: sop.s jun9.s
+	$(AS) -f rim -o coldboot.rim sop.s jun9.s
+
 kernel: a.out
 
 # ===== Userland build (flat filesystem, root directory only) =====
@@ -39,8 +42,17 @@ $(BINDIR)/%: %.s
 $(BINDIR)/ed: ed1.s ed2.s
 	$(AS) $(ASARGS) -o $@ $^
 
+$(BINDIR)/dskio: sop.s dskio.s
+	$(AS) $(ASARGS) -o $@ $^
+
+$(BINDIR)/dsksav: dsksav.s sop.s dskio.s
+	$(AS) $(ASARGS) -o $@ $^
+
+$(BINDIR)/dskres: dskres.s sop.s dskio.s
+	$(AS) $(ASARGS) -o $@ $^
+
 # ===== Filesystem =====
-image.fs: a.out proto $(BINDIR)/init $(BINDIR)/sh $(BINDIR)/ls $(BINDIR)/cat $(BINDIR)/as $(BINDIR)/chmod $(BINDIR)/chown $(BINDIR)/ed $(BINDIR)/cp $(BINDIR)/uname $(BINDIR)/chrm $(BINDIR)/adm
+image.fs: a.out proto $(BINDIR)/init $(BINDIR)/sh $(BINDIR)/ls $(BINDIR)/cat $(BINDIR)/as $(BINDIR)/chmod $(BINDIR)/chown $(BINDIR)/ed $(BINDIR)/cp $(BINDIR)/uname $(BINDIR)/chrm $(BINDIR)/adm $(BINDIR)/dskio $(BINDIR)/dsksav $(BINDIR)/dskres $(BINDIR)/dsw $(BINDIR)/rm $(BINDIR)/stat $(BINDIR)/utm
 	$(MKFS) -k a.out proto
 
 # ===== Run in SIMH =====
