@@ -1,4 +1,3 @@
-"** 05-1-4.pdf page 32
 " as -- junix
 
    jms init1			" initialize for pass 1
@@ -61,7 +60,6 @@ assm3:
    dzm name+3			" clear fourth word
    jms tlookup			" look it up
    -1
-"** 05-1-4.pdf page 33
    dac fbflg			" set fbflg to -1
 assm4:
    lac rand+1
@@ -123,7 +121,6 @@ init1: 0			" init for pass 1
 
 init2: 0			" start pass 2
    lac d1
-"** 05-1-4.pdf page 34
    dac passno			" passno = 1
    sys write; 1f; 2f-1f		" output II\n
    jms init
@@ -186,7 +183,6 @@ finis:
    sys close			" close n.out
    sys exit
 
-"** 05-1-4.pdf page 35
 n.out:
    0156056;0157165;0164040;040040	" n.out
 
@@ -249,7 +245,6 @@ proc4:
    jms error; .>
    lac d1
    dac dot		" set '.' type to 1
-"** 05-1-4.pdf page 36
    dzm dot+1		" clear dot value
    jmp skip
 
@@ -317,7 +312,6 @@ putsc: 0
    lac i putsc			" get address of pointer
    dac sctalp			" save
    isz putsc			" skip over pointer to pointer
-"** 05-1-4.pdf page 37
    lac i sctalp			" get pointer
    dac sctal			" save
    add o400000			" toggle pointer sign bit, increment on wrap
@@ -391,7 +385,6 @@ copyz: 0
    isz 2f			" increment count, skip if done
    jmp 1b			"  not done, loop
    jmp i copyz			" done: return
-"** 05-1-4.pdf page 38
 2: 0
 
 error: 0
@@ -453,7 +446,6 @@ ioinit: 0
    dac tal			" save
    -129				" get -bytecount-1
    dac talc			" save as count
-"** 05-1-4.pdf page 39
    jmp i ioinit			" return
 
 nextfil: 0			" advance to next file
@@ -515,7 +507,6 @@ gchar: 0
    jms getsc; tal		" fetch character
    sna				" is char non-zero?
    jmp gchar+1			"  no: char is zero, get another
-"** 05-1-4.pdf page 40
    sad o177			" is char 0177
    jmp gchar+1			"  yes, ignore it
    sad o12			" is char newline?
@@ -576,7 +567,6 @@ badchr:				" here with bad char (class 8)
    jms gchar			" discard until newline
    lac char
    sad o12
-"** 05-1-4.pdf page 41
    skp
    jmp 1b
    dac savchr			" push newline back
@@ -638,7 +628,6 @@ gnam3:				" here before 8 characters
    dac savchr
 1:
    lac o40			" pad to 8 with spaces
-"** 05-1-4.pdf page 42
    jms putsc; tal1
    isz tal1c
    jmp 1b
@@ -702,7 +691,6 @@ tlookup: 0
 lookup: 0
       dzm tlookup		" NOT a tlookup call
 1:
-"** 05-1-4.pdf page 43
    -1
    tad namlstp
    dac 8			" get namelist ptr in index reg
@@ -764,7 +752,6 @@ lu2:
    -3
    tad 8			" get next word minus three
    dac rand+1			" return as value
-"** 05-1-4.pdf page 44
       lac tlookup
       sza
       jmp i tlookup
@@ -826,7 +813,6 @@ exp1:
    jms grand
    lac orator			" get operator back
    sad d4			" comma space or tab?
-"** 05-1-4.pdf page 45
    jmp exp2			"  no
    jms oper; rand
    jmp exp1
@@ -890,7 +876,6 @@ opsw:
    jmp .-1
    jmp oplus
    jmp ominus
-"** 05-1-4.pdf page 46
    tad r
    dac r
    lac r+1
@@ -952,7 +937,6 @@ o142: 0142
 o40040: 040040		" space, space
 o56056: 056056		" ".."
 o56040: 056040		" ". "
-"** 05-1-4.pdf page 47
 o146: 0146
 o17777: 017777
 d1000: 1000

@@ -61,7 +61,6 @@
    sys write; buf; 8
    sys exit
 
-"** 13-120-147.pdf page 4
 d1: 1
 d13: 13
 d2: 2

@@ -1,4 +1,3 @@
-"** 09-1-35.pdf page 17
 " ls -- junix
 " list
 
@@ -62,7 +61,6 @@ loop:
    dac maxfp i
    jmp 1b
 
-"** 09-1-35.pdf page 18
 longout: 0
    lac name
    dac 0f
@@ -123,7 +121,6 @@ badfile:
    jmp loop
 
 putfn: 0
-"** 09-1-35.pdf page 19
    dac t
    -4
    dac t1
@@ -185,7 +182,6 @@ findf: 0
    cma
    tad maxfn
    spa
-"** 09-1-35.pdf page 20
    jmp 2f+1
    lac t
    dac maxfp
@@ -247,7 +243,6 @@ fo: 1
 longflg: 0
 
 d1: 1
-"** 09-1-35.pdf page 21
 d5: 5
 o60: 060
 o40: 040

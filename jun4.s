@@ -1,4 +1,3 @@
-"** 01-s1.pdf page 21
 " jun4 -- junix
 
 	" allocate a free disk block for a file (data or indirect)
@@ -67,7 +66,6 @@ laci: 0
    lac ..				" fetch
    jmp laci i				" return
 
-"** 01-s1.pdf page 22
 
 	" skip if AC between two values (inclusive)
 	"   jms betwen; low_ptr; high_ptr
@@ -145,7 +143,6 @@ t = t+1
 	" CALLED FROM PI: AVOIDS INDIRECT!!
 	" queue number in AC
 putchar: 0
-"** 01-s1.pdf page 23
    dac 9f+t
    cla
    jms takeq
@@ -216,7 +213,6 @@ putq: 0
    tad o140000
    dac .+1
    lac q1-1 ..
-"** 01-s1.pdf page 24
    sna
    jmp .+6
    tad o40000
@@ -290,7 +286,6 @@ collapse: 0
 dskrd: 0
    jms betwen; d2; d7999
 
-"** 01-s1.pdf page 25
       jms halt			" bad block number
    sad dskaddr			" block currently in dskbuf
    jmp dskrd i			"  yes: return
@@ -361,7 +356,6 @@ dsktrans: 0
    -1
    tad dsktrans
    dac 12
-"** 01-s1.pdf page 26
    dscs				" clear status register
    lac 12 i
    dslw				" load WC

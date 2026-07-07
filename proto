@@ -27,10 +27,16 @@ dd           drwr- -1 4
 	rm       frwr- -1 bin/rm
 	stat     frwr- -1 bin/stat
 	utm      frwr- -1 bin/utm
+	b        frwr- -1 bin/b
+	fort7    frwr- -1 bin/fort7
+	fort8    frwr- -1 bin/fort8
+	fort9    frwr- -1 bin/fort9
+	roff     frwr- -1 bin/roff
+	chess    frwr- -1 bin/chess
         $
     ahr      drwr- 12
       system l----  3
-      sop.s      frwr- 12 sop.s
+      sop.s        frwr- 12 sop.s
       jun1.s       frwr- 12 jun1.s
       jun2.s       frwr- 12 jun2.s
       jun3.s       frwr- 12 jun3.s
@@ -44,6 +50,16 @@ dd           drwr- -1 4
       as.s 	   frwr- 12 as.s
       uname.s      frwr- 12 uname.s
       op.s         frwr- 12 op.s
+      bi.s         frwr- 12 bi.s
+      bl.s         frwr- 12 bl.s
+      bc.s         frwr- 12 bc.s
+      b.b          frwr- 12 b.b
+      hello.b      frwr- 12 hello.b
+      fort7.s      frwr- 12 fort7.s
+      fort8.s      frwr- 12 fort8.s
+      fort9.s      frwr- 12 fort9.s
+      hello.f      frwr- 12 hello.f
+      cat.1        frwr- 12 cat.1
       $
       $
 $

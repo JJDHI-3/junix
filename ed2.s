@@ -1,5 +1,3 @@
-"** 08-rest.pdf page 21
-"[handwritten page number top right of scan - 14]
 " ed2 -- junix
 
 cs:
@@ -62,8 +60,6 @@ cs:
    jmp 3f
    jms putsc; tal1
    isz linsiz
-"** 08-rest.pdf page 22
-"[handwritten page number top right of scan - 15]
    jmp 3b
 3:
    -1
@@ -124,8 +120,6 @@ bloop:
    tad dm1
    dac addr
    lac i addr
-"** 08-rest.pdf page 23
-"[handwritten page number top right of scan - 16]
    sza
    jmp 1f
    lac eofp
@@ -187,8 +181,6 @@ cadvanc:
    sad delim
    jmp cdone
    dac compflg
-"** 08-rest.pdf page 24
-"[handwritten page number top right of scan - 17]
    dzm lastre
    sad o12			" newline
    jmp error
@@ -250,8 +242,6 @@ comp: 0 "???
    tad comp
    dac 9
    lac 8
-"** 08-rest.pdf page 25
-"[handwritten page number top right of scan - 18]
    dac prev
 1: "???
    lac i 9
@@ -313,8 +303,6 @@ matchar: 0 "???
    and o17777
    tad jms1
    dac i 8
-"** 08-rest.pdf page 26
-"[handwritten page number top right of scan - 19]
    lac i exret
    dac i 8
 1: "???
@@ -376,8 +364,6 @@ mateol: 0 "???
    lac i exret
    dac 9
    jmp i 9
-"** 08-rest.pdf page 27
-"[handwritten page number top right of scan - 20]
 1: "???
    lac mateol
 3: "???
@@ -441,8 +427,6 @@ o777000: 0777000
 o75: 075
 o167: 0167
 o161: 0161
-"** 08-rest.pdf page 28
-"[handwritten page number top right of scan - 21]
 o160: 0160
 o143: 0143
 o141: 0141
@@ -503,8 +487,6 @@ bett2: .=.+1
 wrflg: .=.+1
 apt1: .=.+1
 sfi: .=.+1			" e.tmp input fd
-"** 08-rest.pdf page 29
-"[handwritten page number top right of scan - 22]
 sfo: .=.+1			" e.tmp output fd
 sctal: .=.+1
 sctalp: .=.+1

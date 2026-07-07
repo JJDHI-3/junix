@@ -1,4 +1,3 @@
-"[handwritten page number top right of scan - 1]
 " ed1 -- junix
    lac d1
    sys write; 1f; 3		" say hello
@@ -60,8 +59,6 @@ advanc:
    lac addr
    dac addr2
    jmp 1b
-"** 08-rest.pdf page 9
-"[handwritten page number top right of scan - 2]
 chkwrp:
    -1
    tad addr1
@@ -121,8 +118,6 @@ cc: cd:				" c(change) and d(elete)
    sza
    jmp 2b
    lac 9
-"** 08-rest.pdf page 10
-"[handwritten page number top right of scan - 3]
    dac eofp
    lac char
    sad o144			" was delete?
@@ -185,8 +180,6 @@ cr:				" r(ead)
    jmp advanc
 2:
    cma
-"** 08-rest.pdf page 11
-"[handwritten page number top right of scan - 4]
    tad d1
    rcl
    dac c1
@@ -247,8 +240,6 @@ cw:				" w(rite)
    isz num
    jms putsc; tal1
    isz c2
-"** 08-rest.pdf page 12
-"[handwritten page number top right of scan - 5]
    jmp 3f
    lac tfi
    sys write; tbuf; 64
@@ -310,8 +301,6 @@ ceq:				" = command
    jmp advanc
 
 setdd: 0
-"** 08-rest.pdf page 13
-"[handwritten page number top right of scan - 6]
    lac adrflg
    sza
    jmp i setdd
@@ -373,8 +362,6 @@ ad2:
    sma
    isz addres
    jmp i addres
-"** 08-rest.pdf page 14
-"[handwritten page number top right of scan - 7]
 adot:
    lac minflg
    sza
@@ -436,8 +423,6 @@ numb:
    dzm minflg			" clear minus flag
 1:
    lac addr
-"** 08-rest.pdf page 15
-"[handwritten page number top right of scan - 8]
    spa
    lac zerop
    tad num
@@ -499,8 +484,6 @@ rname: 0
    jms putsc; tal1
    isz c1
    jmp 1b
-"** 08-rest.pdf page 16
-"[handwritten page number top right of scan - 9]
    jmp i rname
 1:
    lac tal1
@@ -562,8 +545,6 @@ rline: 0			" read line from stdin
    cla
    sys read; char; 1		" read a char (or two)
    lac char
-"** 08-rest.pdf page 17
-"[handwritten page number top right of scan - 10]
    lrss 9
    jms esc			" process high char
    lac char
@@ -625,8 +606,6 @@ getsc: 0			" call: jms getsc; pbufp
 
 putsc: 0			" call: jms putsc; pbufp
    and o777			" mask to single 9-bit character
-"** 08-rest.pdf page 18
-"[handwritten page number top right of scan - 11]
    lmq				" put in MQ
    lac i putsc			" fetch buffer pointer pointer
    dac sctalp
@@ -688,8 +667,6 @@ addline: 0
    lac dskadr "[line crossed out - scan markup]
    tad linsiz "[line crossed out - scan markup]
    dac dskadr "[line crossed out - scan markup]
-"** 08-rest.pdf page 19
-"[handwritten page number top right of scan - 12]
 1:
    lac otal    " [these 9 lines were surrounded by a box
    sad edskbfp " that was Xed out]:
@@ -752,8 +729,6 @@ betwen: 0
    isz betwen
    -1
    tad i bett2
-"** 08-rest.pdf page 20
-"[handwritten page number top right of scan - 13]
    cma
    tad bett1
    spa

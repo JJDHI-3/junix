@@ -1,4 +1,3 @@
-"** 01-s1.pdf page 41
 " jun7 -- junix
 
 pibreak:			" priority interrupt break processing "chain"
@@ -66,7 +65,6 @@ cnop:			" fetched as constant in iread
    -1				" set .dskb = -1
    dac .dskb
 
-"** 01-s1.pdf page 42
 
    dsrs				" get disk status in .dske
    dac .dske
@@ -131,7 +129,6 @@ dsprestart:
    xor o400000			" no, make it so (why???)
    dac sfiles+1			" save back
 
-"** 01-s1.pdf page 43
 
    jms putcr			" output CR next
    jms ttyrestart		" start output
@@ -196,7 +193,6 @@ ttyrestart: 0
    jmp 1f			"  no
 
 
-"** 01-s1.pdf page 44
 
    lac npptchar
    sna
@@ -261,7 +257,6 @@ ttyrestart: 0
    lpb					" load push button value
    dac pbsflgs+1
 
-"** 01-s1.pdf page 45
 
    and o2000				" get push button 7
    sna					" set?
@@ -332,7 +327,6 @@ putcr: 0
    lac o15
    dac nttychar
 
-"** 01-s1.pdf page 46
 
    cla
    jmp putcr i

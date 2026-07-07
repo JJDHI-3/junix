@@ -1,4 +1,3 @@
-"** 01-s1.pdf page 28
 " jun5 -- junix
 	" read/write a process from/to swap space
 	" call:
@@ -69,7 +68,6 @@ fget: 0
       jmp fget i		"  no, return
    cll; mul; 3			" multiply by three
    lacq
-"** 01-s1.pdf page 29
 
    tad ofilesp			" get pointer into u.ofiles
    dac 9f+t			" save in t0
@@ -141,7 +139,6 @@ sleep: 0
    jmp sleep i
 t = t+1
 
-"** 01-s1.pdf page 30
 
 	" look for a free directory entry??
 dslot: 0
@@ -210,7 +207,6 @@ dspput: 0
    isz dsploc			" advance display pointer
    jmp i dspput
 
-"** 01-s1.pdf page 31
 
 1:				" here on form feed
    jms dspinit			" clear display
@@ -283,7 +279,6 @@ seektell: 0
    jms arg			" fetch 1st arg after sys
    dac u.base			" save in u.base
 
-"** 01-s1.pdf page 32
    jms arg			" fetch 2nd arg (whence??)
    dac u.limit			" save in u.limit
    jms finac			" fetch fnode & inode for fd in AC

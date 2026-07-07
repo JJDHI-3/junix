@@ -59,7 +59,6 @@ cskp	 003346	r
 d.name	 005761 r
 d.uniq	 005765 r
 d.i	 005760 r
-"** 01-s1.pdf page 58
 d0       004127 r
 d10	 004141 r
 d1	 004130 r
@@ -115,7 +114,6 @@ fblksp	 004117 r
 fget	 002371	r
 finac	 003401	r
 fnode	 005770 r
-"** 01-s1.pdf page 59
 forall	 002434 r
 fput	 003413	r
 free	 001615 r
@@ -177,7 +175,6 @@ o20001	 004172 r
 020	 004145 r
 o212	 004161 r
 o200000	 004201	r
-"** 01-s1.pdf page 60
 o375	 004162 r
 o33	 004146 r
 o300000	 004203 r
@@ -238,7 +235,6 @@ takeq	 001770 r
 tadu	 004107 r
 ttydelay 005514 r
 ttyresta 003603 r
-"** 01-s1.pdf page 61
 u.dspbuf 005723 r
 u.intflg 005724 r
 u.ulistp 005660 r

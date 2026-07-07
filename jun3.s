@@ -1,4 +1,3 @@
-"** 01-s1.pdf page 14
 " jun3 -- junix
 
 	" search for user (process) table entry
@@ -75,7 +74,6 @@ lookfor: 0
    xor u.ulistp i
    dac u.ulistp i
    lac u.pid			" get old (parent) pid
-"** 01-s1.pdf page 15
    dac u.ac			" return parent pid in AC
    lac uniqpid
    dac u.pid			" set child pid
@@ -144,7 +142,6 @@ badcal:				" bad (unimplemented) system call
    jmp sysexit
 t = t+1
 
-"** 01-s1.pdf page 16
 	" smes system call
 	" AC/ pid
 	" MQ/ message
@@ -212,7 +209,6 @@ awake: 0
    -3
    tad 8			" get pointer to process table entry
    dac 9f+t			" save in t0
-"** 01-s1.pdf page 17
    lac o700000
    tad 9f+t i			" complement process status (mark ready)??
    dac 9f+t i
@@ -277,7 +273,6 @@ rkbdi:
    jms chkint1
    lac d3
    jms getchar
-"** 01-s1.pdf page 18
       jmp 3f
    lmq
    and o155
@@ -337,7 +332,6 @@ rppti:
    jms sleep; sfiles+3
    jms swap
    jmp rppti
-"** 01-s1.pdf page 19
 
 	" write routine for paper tape punch special file
 wppto:

@@ -1,4 +1,3 @@
-"** 01-s1.pdf page 34
 " jun6 -- junix
 
 itrunc: 0
@@ -66,7 +65,6 @@ namei: 0
 1:
    lac di
 
-"** 01-s1.pdf page 35
 
    jms dget		" Get a directory entry from the dirblock
    lac d.i		" get i-num
@@ -131,7 +129,6 @@ iput: 0
 1:
    lac 8 i
 
-"** 01-s1.pdf page 36
 
    sad 9 i
    skp
@@ -202,7 +199,6 @@ pget: 0
    dac 9f+t				" save as t0
    lac i.flags
 
-"** 01-s1.pdf page 37
 
    and o200000
    sza					" large file bit set?
@@ -266,7 +262,6 @@ iwrite: 0
    dac 9f+t				" save arg in t0
    lac iwrite				" load return address
 
-"** 01-s1.pdf page 38
 
    dac iread				" save as iread return addr
    lac cskp				" load skip instruction
@@ -332,7 +327,6 @@ cskp:
       lac 9f+t+3
       jms dskwr
    4:
-"** 01-s1.pdf page 38
       lac 9f+t+2
       jmp iread i
 3:

@@ -122,7 +122,6 @@ swap: 0
    dac maxquant
    lac u.dspbuf
    sza				" using display?
-"** 01-s1.pdf page 4
    jms movdsp			"  yes. switch to user display bufferx
 3:
    dzm uquant			" no. reset process tick count
@@ -199,7 +198,6 @@ chkint: 0
 2:
    dzm .int1			" clear int1 source
 1:
-"** 01-s1.pdf page 5
    lac u.intflg			" get user intflg
    sza				" zero?
    jmp chkint i			"  no: ignore

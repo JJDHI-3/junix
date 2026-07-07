@@ -1,4 +1,3 @@
-"** 01-s1.pdf page 48
 
 " jun8 -- junix
 
@@ -62,7 +61,6 @@ o134: 0134
 o137: 0137
 o155: 0155
 o177: 0177
-"** 01-s1.pdf page 49
 o212: 0212
 o375: 0375
 o777: 0777
@@ -133,7 +131,6 @@ coldentry:
    lac d3			" look for "init" in default directory
    jms namei; initf
       jms halt
-"** 01-s1.pdf page 50
    jms iget
    cla
    jms iread; 4096; 4096	" read in "init"
@@ -213,7 +210,6 @@ userdata:			" "ustruct" (swappable)
    u.swapret: 0			" kernel routine to resume at after swap in
    u.base: 0			" start of user buffer
    u.count: 0			" size of user buffer
-"** 01-s1.pdf page 51
    u.limit: 0			" end of user buffer
    u.ofiles: .=.+30		" open files (10 "fnode" entries)
    u.dspbuf: 0

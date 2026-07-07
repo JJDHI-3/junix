@@ -1,4 +1,3 @@
-"** 01-s1.pdf page 53
 " jun9 -- cold boot
 
 . = coldentry+4
@@ -63,7 +62,6 @@
    jmp 3f
    dac xx
 
-"** 01-s1.pdf page 54
 2:
    jms getw
    dac 8 i

@@ -1,4 +1,3 @@
-" ** 11-56-91.pdf page 30
 " sh -- junix
 
 clear:
@@ -61,7 +60,6 @@ loadcom:
    jmp 1f
    sys link; system; args; args
    spa
-" ** 11-56-91.pdf page 31
    jmp 2f
    -1
    dac lnkflg
@@ -123,7 +121,6 @@ loadcom:
    dac clear
    lac nargp
    dac 9
-" ** 11-56-91.pdf page 32
 2:
    lac i 9
    dac i 8
@@ -185,7 +182,6 @@ endcom:
    jmp getcom i
 
 cls:
-" ** 11-56-91.pdf page 33
    jms get
    jms getparm
    dac t1
@@ -248,7 +244,6 @@ getparm:0
    jmp i getparm
    jmp 1b
 
-" ** 11-56-91.pdf page 34
 fill:
    dac t1
    lac space
@@ -310,7 +305,6 @@ rline:0
    dac 8
 1:
    jms getcha
-" ** 11-56-91.pdf page 35
    dac i 15
    sad newln
    jmp i rline
@@ -372,7 +366,6 @@ doch:
    dac 1b
    jmp 2b
 cherr:
-" ** 11-56-91.pdf page 36
    lac 1b
    dac .+3
    lac d1

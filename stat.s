@@ -60,7 +60,6 @@ error:
    jmp loop
 1: 040077; 012
 
-"** 13-120-147.pdf page 2
 octal: 0
    dac c
    law tbuf-1

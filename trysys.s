@@ -1,4 +1,3 @@
-"** 01-s1.pdf page 65
 " trysys -- junix
 
    sys open; a.out; 0

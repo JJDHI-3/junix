@@ -1,4 +1,3 @@
-"** 01-s1.pdf page 7
 " jun2
 
 	" file status (stat) system call
@@ -67,7 +66,6 @@
 .seek:
    jms seektell			" fetch offset & whence (return seek base)
    tad u.base			" add offset
-"** 01-s1.pdf page 8
    spa				" positive?
    jms error			"  no: error
    lmq				" save position in MQ
@@ -129,7 +127,6 @@
    -1
    tad i.nlks			" Decrement link count, i.e. one more link
    dac i.nlks
-"** 01-s1.pdf page 9
    jms iput			" Save the i-node and directory entry for
    jms dput			" the new link
    jmp okexit			" and return OK
@@ -203,7 +200,6 @@
    jms error			"  no: return error to user
    lac ii			" yes: get i-number
    dac u.cdir			" save as current working directory
-"** 01-s1.pdf page 10
    jmp okexit
 
 	" open system call
@@ -268,7 +264,6 @@ open1:				" common exit for open/creat
       jms error			"  none free, return -1
    jmp sysexit
 
-"** 01-s1.pdf page 11
 .close:
    jms finac			" get fnode (open file) for fd in user AC
    dzm f.flags			" clear flags
@@ -334,7 +329,6 @@ open1:				" common exit for open/creat
    jms error			"   no: error
    lac i.flags			" get inode flags
    and o40			" get device bit
-"** 01-s1.pdf page 12
    sna				" special?
    jmp 1f			"  no
    iof				" yes, special: turn interrupts off

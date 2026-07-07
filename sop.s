@@ -1,4 +1,3 @@
-"** 01-s1.pdf page 62
 " sop -- junix
 
 dac = 0040000			" MEM: deposit AC
@@ -61,7 +60,6 @@ ion = 0700042			" PIC: interrupts on
 caf = 0703302			" CPU: clear all flags
 clon = 0700044			" CLK: clear flag, enable
 clsf = 0700001			" CLK: skip if overflow
-"** 01-s1.pdf page 63
 clof = 0700004			" CLK: clear flag, disable
 ksf = 0700301			" KBD: skip if flag set
 krb = 0700312			" KBD: read buffer
