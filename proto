@@ -33,6 +33,7 @@ dd           drwr- -1 4
 	fort9    frwr- -1 bin/fort9
 	roff     frwr- -1 bin/roff
 	chess    frwr- -1 bin/chess
+	adm      frwr- -1 bin/adm
         $
     ahr      drwr- 12
       system l----  3
@@ -60,6 +61,7 @@ dd           drwr- -1 4
       fort9.s      frwr- 12 fort9.s
       hello.f      frwr- 12 hello.f
       cat.1        frwr- 12 cat.1
+      stdrt.b      frwr- 12 stdrt.b
       $
       $
 $
