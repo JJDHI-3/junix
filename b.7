@@ -1,0 +1,183 @@
+.oh '08/07/26''B(VII)'
+.ta 18 21
+NAME	b -- the B programming language reference manual
+.sp
+DESCRIPTION	
+.ul
+B
+is a typeless, word-oriented systems language. All data
+	objects consist of a single type: the machine word.
+	This manual describes the language dialect processed
+	by the Junix B compiler.
+.sp
+LEXICAL CONVENTIONS
+	Identifiers
+	An identifier is a sequence of letters and digits.
+	The first character must be a letter. The compiler
+	truncates names, storing up to 8 characters plus a
+	terminator.
+.sp
+	Keywords
+	The following names are reserved keywords and cannot
+	be used as plain identifiers:
+		auto	extrn	goto	return
+		if	while	else
+.sp
+	Constants
+	Numeric constants are integers. A constant starting
+	with a 0 prefix is parsed as octal; otherwise, it
+	is parsed as decimal.
+.sp
+	Character constants consist of one or two characters
+	enclosed in single quotes ('x' or 'xy'). They are
+	packed into a single 18-bit machine word. The first
+	character is shifted into the upper 9 bits by multiplying 
+	by 512, and the second character occupies the low 9 bits.
+.sp
+	String constants are enclosed in double quotes ("...").
+	They emit a series of packed data words, two characters
+	per word, terminated by a word flagged with the value 2048.
+.sp
+	Escape Sequences
+	The asterisk (*) character is used as the escape prefix
+	within character constants and strings:
+		*0	null (0)
+		*e	end-of-text (4)
+		*(	left curly brace ({)
+		*)	right curly brace (})
+		*t	horizontal tab
+		*r	carriage return
+		*n	newline character
+		**	literal asterisk
+.sp
+	Comments
+	Comments begin with the /* sequence and must terminate with
+	*/. Comments do not nest. A comment left unclosed at
+	the end of a file causes a compiler error.
+.sp
+DECLARATIONS
+	High-level Definitions
+	A B program is made up of a sequence of top-level global
+	definitions. Every top-level name is implicitly external.
+.sp
+	name [initializer];
+	Defines a global scalar variable. The optional initializer
+	must be a constant integer (can be prefixed with a minus).
+	If omitted, it defaults to 0.
+.sp
+	name [count] [init1, init2, ...];
+	Defines a global vector. If an explicit count is provided,
+	the vector reserves that many words. Uninitialized elements
+	at the end of the vector are automatically zero-padded.
+.sp
+	name(arg1, arg2, ...) statement
+	Defines a function along with its parameter names. The
+	associated statement constitutes the function body.
+.sp
+	Local Declarations
+	Local names must be declared immediately at the beginning
+	of a statement block before any operational code:
+.sp
+	auto name [size];
+	Allocates a local variable or a frame-relative array of
+	the specified size on the stack frame.
+.sp
+	extrn name;
+	Declares an external global name or function to be accessible
+	within the local scope.
+.sp
+STATEMENTS
+	Compound Blocks
+	A compound block groups a run of statements inside a single
+	lexical scope. It opens with $( (or {) and closes with
+	$) (or }).
+.sp
+	Conditional and Loops
+	if (expression) statement1 [else statement2]
+	Executes statement1 if the parenthesized condition evaluates
+	to non-zero. If an else clause is present, statement2 is
+	executed if the condition evaluates to zero.
+.sp
+	while (expression) statement
+	Executes the statement repeatedly as long as the parenthesized
+	loop condition evaluates to non-zero.
+.sp
+	Jumps and Returns
+	goto expression;
+	Unconditionally transfers execution to the address yielded
+	by evaluating the expression.
+.sp
+	return (expression);
+	Exits the current function body, passing the evaluated value
+	of the expression back to the caller. The expression is optional.
+.sp
+	Labels
+	name: statement
+	Binds the local label name to the target statement, making
+	it a valid destination for jumps or references.
+.sp
+EXPRESSIONS AND OPERATORS
+	Expressions are evaluated using a recursive-descent strategy.
+	The operators are compiled directly into assembly code according
+	to the following precedence levels (from highest to lowest):
+.sp
+	Primary Operators (Level 15)
+	f(x1, x2)	function call
+	v[i]		vector subscripting (evaluates as *(v + i))
+.sp
+	Assignment Operator (Level 14)
+	=		stores the right-hand value into the left-hand cell
+.sp
+	Bitwise Disjunction (Level 10)
+	|		bitwise OR
+	^		bitwise XOR
+.sp
+	Bitwise Conjunction (Level 8)
+	&		bitwise AND
+.sp
+	Equality Tests (Level 7)
+	==		equal to
+	!=		not equal to
+.sp
+	Relational Operators (Level 6)
+	<		less than
+	<=		less than or equal to
+	>		greater than
+	>=		greater than or equal to
+.sp
+	Additive Operators (Level 4)
+	+		addition
+	-		subtraction
+.sp
+	Multiplicative Operators (Level 3)
+	*		multiplication
+	/		division
+	%		remainder (modulo)
+.sp
+	Unary Operators (Level 1)
+	!		logical NOT
+	-		unary minus (negation)
+	&		address-of operator
+	*		indirection / dereference operator
+.sp
+DIAGNOSTICS
+	The compiler produces two-character diagnostic codes to standard
+	output accompanied by a line number:
+		sf	symbol table full (max 290 entries)
+		**/	comment never closed before end-of-file
+		cc	too many characters in constant or literal error
+		ex	expression or matching delimiter expected
+		[]	missing closing bracket or malformed declaration
+		()	malformed parenthesized expression
+		xx	unrecognized top-level definition
+		$)	compound statement block left unclosed
+		fe	function ended without a closing statement
+		sx	unhandled or misplaced reserved keyword
+		rd	name redeclaration conflict
+		sz	statement syntax didn't end where expected
+.sp
+BUGS	The compiler treats bitwise OR (|) and bitwise XOR (^)
+	identically; both map to token code 48 and emit a bitwise
+	OR operation.
+.sp
+OWNER	ahr

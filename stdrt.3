@@ -1,0 +1,54 @@
+.oh '11/3/70''STDRT(III)'
+.ta 18 21
+NAME	stdrt -- B standard runtime library
+.sp
+SYNOPSIS	
+	getchr(str, idx)
+.sp
+	setchr(str, idx, ch)
+.sp
+	putnum(n, base)
+.sp
+	fmtprint(fmt, x1, x2, ...)
+.sp
+DESCRIPTION	
+.ul
+stdrt
+provides essential run-time support routines for
+	programs written in the B language. These routines
+	interface with the system's 18-bit word architecture
+	to manipulate packed strings and print formatted text.
+.sp
+	getchr extracts the character at position idx from
+	the packed string str. Even indices select the high
+	9 bits of the word, and odd indices select the low
+	9 bits.
+.sp
+	setchr stores the character ch at position idx in
+	the packed string str, leaving the other half of the
+	word undisturbed. It returns the stored character.
+.sp
+	putnum prints the integer n to standard output in the
+	specified base (ranging from 2 to 16). It avoids the
+	overhead of recursion by using an internal stack and
+	correctly handles negative values.
+.sp
+	fmtprint is a minimal formatted printing routine. It
+	reads the format string fmt and processes conversion
+	specifiers starting with %: %d (decimal), %o (octal),
+	%x (hexadecimal), %c (character), %s (packed string),
+	and %% (percent character). It retrieves additional
+	arguments sequentially from consecutive stack words
+	following fmt. Typographical or unrecognized format
+	specifiers are written out as literal characters.
+.sp
+FILES	--
+.sp
+SEE ALSO	--
+.sp
+DIAGNOSTICS	--
+.sp
+BUGS	fmtprint relies entirely on the compiler's stack
+	frame layout to extract optional arguments.
+.sp
+OWNER	ahr

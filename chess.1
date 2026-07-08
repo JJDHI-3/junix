@@ -1,0 +1,72 @@
+.oh '5/14/74''CHESS(I)'
+.ta 18 21
+NAME	chess -- chess simulator
+.sp
+SYNOPSIS	
+	chess
+.sp
+DESCRIPTION	
+.ul
+chess
+is a text-based, two-player chess simulator. The program 
+	maintains an internal 64-word board representation 
+	and alternates turns between White and Black players.
+.sp
+	The board is rendered row-by-row on the standard 
+	output stream. White pieces are designated by uppercase 
+	characters:
+		K (King), Q (Queen), R (Rook),
+		B (Bishop), N (Knight), P (Pawn)
+	Black pieces are designated by lowercase characters:
+		k (King), q (Queen), r (Rook),
+		b (Bishop), n (Knight), p (Pawn)
+	Unoccupied squares are displayed as periods (.).
+.sp
+	Input Coordinates
+	Moves must be specified at the "move?" prompt using a 
+	four-character coordinate stream (e.g., e2e4). 
+.sp
+	The first two characters define the source column letter 
+	('a' through 'h') and row number ('1' through '8'). 
+	The subsequent two characters define the destination column 
+	and row in identical fashion. Any trailing input or 
+	line-ending character is aggressively flushed from standard 
+	input before evaluating the move.
+.sp
+	Special Commands
+	Instead of a standard coordinate pair, entering a single 
+	character command as the initial input modifies execution:
+		q	Quit the active game.
+		d	Offer or declare a draw.
+	Both commands immediately terminate the session with a 
+	"bye" notification.
+.sp
+	Rules Enforced
+	The execution loop evaluates inputs using strict safety and 
+	state checks. A move is discarded and the prompt re-issued 
+	silently if it violates any of the following constraints:
+	1. The input characters fall outside the bounds of files 
+	   'a'-'h' or ranks '1'-'8'.
+	2. The designated source coordinate contains an empty square.
+	3. Turn enforcement is violated. White (uppercase) pieces 
+	   cannot be moved when it is Black's turn, and Black 
+	   (lowercase) pieces cannot be moved on White's turn.
+	4. Self-capture is attempted. A piece cannot move to a 
+	   square already occupied by a piece of the same player.
+.sp
+	Pawn Promotion
+	Pawn advancement to the final ranks triggers mandatory 
+	promotion to a Queen. If a White Pawn ('P') completes a 
+	move onto the top row (rank 8), it turns into 'Q'. If a 
+	Black Pawn ('p') lands on the bottom row (rank 1), it 
+	turns into 'q'.
+.sp
+BUGS	The engine completely lacks standard piece geometric move 
+	validation. The validation checks check only turn ownership, 
+	square vacancy, and basic board boundaries. Consequently, 
+	any piece can jump across any distance or vector (e.g., 
+	a Pawn can move across the entire board like a Rook or 
+	teleport like a Knight) as long as it lands on an empty 
+	or opposing square.
+.sp
+OWNER	ahr

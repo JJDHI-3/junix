@@ -67,6 +67,9 @@ dd           drwr- -1 4
       fort9.1      frwr- 12 fort9.1
       stdrt.b      frwr- 12 stdrt.b
       jun9.s       frwr- 12 jun9.s
+      stdrt.3      frwr- 12 stdrt.3
+      b.7          frwr- 12 b.7
+      chess.1      frwr- 12 chess.1
       $
       $
 $
