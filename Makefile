@@ -56,6 +56,7 @@ image.fs: a.out proto $(BINDIR)/init $(BINDIR)/sh $(BINDIR)/ls $(BINDIR)/cat $(B
 	$(MKFS) -k a.out proto
 # ===== Run in SIMH =====
 run: all
+	#clear
 	$(SIMH) jun.cfg
 # ===== Test user programs =====
 test-%: $(BINDIR)/%

@@ -49,11 +49,8 @@ The following elements of JUNIX v0, to the extent authored by
 ETNT, are licensed to you under the terms below:
 - [ ] All modifications and extensions to the original UNIX v0 source
       tree (kernel, `as.s`, utilities, etc.)
-- [ ] Build/bootstrap tooling, scripts, and packaging created by
-      [Your Name]
 - [ ] Documentation, comments, and annotations added by ETNT
 - [ ] The "JUNIX" name, branding, and any associated marks
-- [ ] [Anything else original to your project]
 
 The historical portions of the codebase not authored by ETNT
 remain subject to their own independent historical status (see Section 1)

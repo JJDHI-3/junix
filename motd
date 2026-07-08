@@ -1,0 +1,8 @@
+08/07/26
+junix 1st edition -- DEC pdp7.
+  please report hardware traps to the operator.
+
+SYSTEM:
+  cpu     -- 18-bit words @ 1.7us
+  storage -- RB09 drum w/ 1,024,000 words (2M)
+swap space is tight. limit concurrent procs.

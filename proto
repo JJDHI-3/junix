@@ -47,29 +47,42 @@ dd           drwr- -1 4
       jun6.s       frwr- 12 jun6.s
       jun7.s       frwr- 12 jun7.s
       jun8.s       frwr- 12 jun8.s
+      jun9.s       frwr- 12 jun9.s
       maksys.s     frwr- 12 maksys.s
       trysys.s     frwr- 12 trysys.s
-      as.s 	   frwr- 12 as.s
-      uname.s      frwr- 12 uname.s
-      op.s         frwr- 12 op.s
-      bi.s         frwr- 12 bi.s
-      bl.s         frwr- 12 bl.s
-      bc.s         frwr- 12 bc.s
-      b.b          frwr- 12 b.b
-      hello.b      frwr- 12 hello.b
-      fort7.s      frwr- 12 fort7.s
-      fort8.s      frwr- 12 fort8.s
-      fort9.s      frwr- 12 fort9.s
-      hello.f      frwr- 12 hello.f
-      cat.1        frwr- 12 cat.1
-      fort7.1      frwr- 12 fort7.1
-      fort8.1      frwr- 12 fort8.1
-      fort9.1      frwr- 12 fort9.1
-      stdrt.b      frwr- 12 stdrt.b
-      jun9.s       frwr- 12 jun9.s
-      stdrt.3      frwr- 12 stdrt.3
-      b.7          frwr- 12 b.7
-      chess.1      frwr- 12 chess.1
       $
+    sed      drwr- 14
+      system l----  3
+      mv.s         frwr- 14 mv.s
+      cp.s         frwr- 14 cp.s
+      as.s 	   frwr- 14 as.s
+      sh.s         frwr- 14 sh.s
+      init.s       frwr- 14 init.s
+      uname.s      frwr- 14 uname.s
+      op.s         frwr- 14 op.s
+      bi.s         frwr- 14 bi.s
+      bl.s         frwr- 14 bl.s
+      bc.s         frwr- 14 bc.s
+      b.b          frwr- 14 b.b
+      hello.b      frwr- 14 hello.b
+      fort7.s      frwr- 14 fort7.s
+      fort8.s      frwr- 14 fort8.s
+      fort9.s      frwr- 14 fort9.s
+      hello.f      frwr- 14 hello.f
+      stdrt.b      frwr- 14 stdrt.b
+      $
+    spool    drwrw -1
+      system l---- 3
+      motd	   frwr- -1 motd
+      $
+    man      drwrw -1
+      system l---- 3
+      stdrt.3      frwr- -1 stdrt.3
+      cat.1        frwr- -1 cat.1
+      b.7          frwr- -1 b.7
+      fort7.1      frwr- -1 fort7.1
+      fort8.1      frwr- -1 fort8.1
+      fort9.1      frwr- -1 fort9.1
+      chess.1      frwr- -1 chess.1
       $
 $
