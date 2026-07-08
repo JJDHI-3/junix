@@ -1,0 +1,76 @@
+.oh '7/8/26''FORT7(I)'
+.ta 18 21
+NAME	fort7 -- fortran compiler, pass 1 (lexical analyzer)
+.sp
+SYNOPSIS	
+.ul
+fort7
+.sp
+DESCRIPTION	
+.ul
+fort7
+	is the first of three passes making up the
+	fortran compiler (see
+.ul
+	fort8
+	and
+.ul
+	fort9).
+	It reads a Fortran source program from the standard
+	input and writes a stream of packed tokens on the
+	standard output, one token per statement element.
+.sp
+	Input is read one character at a time. Blanks are
+	discarded; each newline produces an end-of-line
+	token. Characters are classified and reduced to four
+	kinds of token:
+.sp
+.ul
+		N	a numeral (single digit 0-9)
+.ul
+		V	an identifier (single letter, not IF or DO)
+.ul
+		P	an operator or punctuation character
+.ul
+		F	the keyword IF
+.ul
+		D	the keyword DO
+.ul
+		L	end of line
+.ul
+		E	end of file
+.sp
+	Each of the N, V, and P tokens is immediately followed
+	on the output by a second word giving the character's
+	7-bit value, shifted left 9 bits. Recognition of IF
+	and DO requires one character of lookahead; if the
+	letter following an I or D turns out not to complete
+	the keyword, both characters are pushed out as
+	ordinary V tokens and the lookahead character is
+	re-used as the start of the next token.
+.sp
+	fort7 knows nothing of Fortran grammar, statement
+	numbers, or multi-character identifiers; only single
+	decimal digits and single letters are recognized as
+	values. It is intended to be run at the head of a
+	pipe, e.g.
+.sp
+.ul
+		fort7 <source.f | fort8 | fort9 >source.s
+.sp
+FILES	--
+.sp
+SEE ALSO	fort8, fort9, cat
+.sp
+DIAGNOSTICS	None. Characters that are neither digit,
+	letter, blank, nor newline are passed through as
+	P tokens without complaint. End of file on the
+	standard input is signalled by a single E token,
+	after which fort7 exits.
+.sp
+BUGS	Identifiers and numbers are limited to one
+	character; there is no provision for multi-digit
+	numbers, multi-letter names, comments, or
+	statement labels.
+.sp
+OWNER	ahr

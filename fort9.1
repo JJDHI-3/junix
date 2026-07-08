@@ -1,0 +1,125 @@
+.oh '7/8/26''FORT9(I)'
+.ta 18 21
+NAME	fort9 -- fortran compiler, pass 3 (code generator)
+.sp
+SYNOPSIS	
+.ul
+fort9
+.sp
+DESCRIPTION	
+.ul
+fort9
+	is the last of three passes making up the
+	fortran compiler (see
+.ul
+	fort7
+	and
+.ul
+	fort8).
+	It reads, on the standard input, the intermediate-code
+	(IR) records produced by
+.ul
+	fort8,
+	and writes, on the standard output, junix assembler
+	source (suitable as input to
+.ul
+	as)
+	implementing the program.
+.sp
+	Output begins with the line
+.ul
+		. = 4096
+.sp
+	Thereafter each IR record is translated into a short
+	sequence of accumulator instructions:
+.sp
+.ul
+		O op l r res
+	(operate) becomes
+.ul
+		lac l; tad r; dac res
+	for
+.ul
+	+
+	or any operator other than
+.ul
+	-;
+	for
+.ul
+	-
+	it becomes the two's-complement sequence
+.ul
+		lac r; cma; tad k1; dac negtmp; lac l; tad negtmp; dac res.
+.sp
+.ul
+		S targ src
+	(store) becomes
+.ul
+		lac src; dac targ.
+.sp
+	Operands appearing in IR records are packed values
+	from
+.ul
+	fort7/fort8
+	and are translated to symbolic references as they are
+	emitted: a digit becomes a reference to one of the
+	predeclared constants
+.ul
+	k0
+	through
+.ul
+	k9,
+	a temporary becomes a reference
+.ul
+	t0
+	through
+.ul
+	t9,
+	and a letter becomes a reference
+.ul
+	v_A
+	through
+.ul
+	v_Z
+	or
+.ul
+	v_a
+	through
+.ul
+	v_z.
+.sp
+	When the IR stream is exhausted, fort9 writes a
+.ul
+	sys exit
+	footer, followed by declarations for every constant
+	(k0-k9, each initialized to its own value), every
+	temporary (t0-t9, initialized to 0), every Fortran
+	variable (v_A-v_Z, v_a-v_z, each initialized to 0),
+	and a single scratch cell
+.ul
+	negtmp
+	used by subtraction, and then exits. The resulting
+	file is a complete, assemblable junix program.
+.sp
+	fort9 is meant to sit at the tail of the compiler
+	pipe:
+.sp
+.ul
+		fort7 <source.f | fort8 | fort9 >source.s
+.sp
+FILES	--
+.sp
+SEE ALSO	fort7, fort8, as
+.sp
+DIAGNOSTICS	None. End of file (or a short read) on the
+	standard input is taken as the end of the IR stream
+	and causes fort9 to emit the footer and declarations
+	and exit.
+.sp
+BUGS	Every one of the 36 possible variables and all ten
+	temporaries and constants are declared whether or not
+	they are used by the program, making the smallest
+	possible output rather large. There is no error
+	recovery if the IR stream is malformed.
+.sp
+OWNER	ahr

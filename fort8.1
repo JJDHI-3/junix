@@ -1,0 +1,99 @@
+.oh '7/8/26''FORT8(I)'
+.ta 18 21
+NAME	fort8 -- fortran compiler, pass 2 (parser)
+.sp
+SYNOPSIS	
+.ul
+fort8
+.sp
+DESCRIPTION	
+.ul
+fort8
+	is the second of three passes making up the
+	fortran compiler (see
+.ul
+	fort7
+	and
+.ul
+	fort9).
+	It reads, on the standard input, the token stream
+	produced by
+.ul
+	fort7,
+	and writes, on the standard output, a stream of
+	intermediate-code (IR) records describing the
+	arithmetic and assignments found in each statement.
+.sp
+	Tokens are accumulated left to right within a
+	statement. A value token (N or V) is folded into a
+	running accumulator; when a pending operator is
+	already on hand, the accumulator, the operator, and
+	the new value are reduced immediately, producing an
+.ul
+	O
+	(operate) record of the form
+.sp
+.ul
+		O  op-char  left-operand  right-operand  result
+.sp
+	where
+.ul
+	result
+	names a new temporary, allocated in order (t0, t1,
+	...) for each reduction within the statement. The
+	temporary becomes the accumulator for any further
+	operators later in the same statement, so that
+	expressions with more than one operator are reduced
+	strictly left to right with no operator precedence.
+.sp
+	An operator token whose character is
+.ul
+	=
+	is treated specially: it closes off the left-hand
+	side of an assignment, saving the current accumulator
+	as the assignment target and resetting the
+	accumulator to zero for the right-hand side. All
+	other operator characters (+, -, or anything else)
+	are simply remembered as the pending operator for the
+	next reduction.
+.sp
+	At end of line, if an assignment target was recorded,
+	fort8 writes an
+.ul
+	S
+	(store) record
+.sp
+.ul
+		S  target  value
+.sp
+	giving the final accumulated value to be stored into
+	the target. The accumulator, pending operator,
+	assignment target, and temporary counter are then
+	reset for the next statement. Lines with no
+	assignment (and the IF and DO keyword tokens
+	themselves) produce no output and are otherwise
+	ignored; fort8 does not implement control flow.
+.sp
+	fort8 is meant to sit in the middle of the compiler
+	pipe:
+.sp
+.ul
+		fort7 <source.f | fort8 | fort9 >source.s
+.sp
+FILES	--
+.sp
+SEE ALSO	fort7, fort9
+.sp
+DIAGNOSTICS	None. End of file (or a short read) on the
+	standard input causes fort8 to flush any outstanding
+	assignment and exit quietly.
+.sp
+BUGS	There is no operator precedence; all operators in
+	a statement bind left to right in the order they
+	appear. IF and DO tokens are silently discarded, so
+	control-flow statements are not compiled correctly.
+	At most ten temporaries (t0-t9) are available per
+	statement, and reuse across statements is not
+	checked for overflow.
+.sp
+OWNER	ahr

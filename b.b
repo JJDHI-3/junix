@@ -1,4 +1,7 @@
 /* Junix B Compiler
+ *
+ *
+ * (C) 2016 Robert Swierczek, GPL3
 */
 
 main() {
