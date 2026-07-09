@@ -1,0 +1,9 @@
+from: ahr
+to:   system
+
+Welcome to JUNIX 1st Edition!  This is a small Unix-based
+system on the DEC pdp7.  This  system is self hosting, so
+feel free to assemble a copy  yourself!
+
+Cheers,
+ahr

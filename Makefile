@@ -9,7 +9,7 @@ BINDIR  = bin
 # ===== Kernel sources =====
 KERNEL = sop.s jun1.s jun2.s jun3.s jun4.s jun5.s jun6.s jun7.s jun8.s
 # ===== Userland binaries =====
-CMD = init sh ls cat as chmod chown mv cp uname chrm adm dsw rm stat utm chess roff fort7 fort8 fort9
+CMD = init sh ls cat as chmod chown mv cp uname chrm adm dsw rm stat utm chess roff fort7 fort8 fort9 db mail
 # Declare non-file targets as PHONY
 .PHONY: all dirs kernel run clean selfhost
 # ===== Default =====
@@ -52,7 +52,7 @@ $(BINDIR)/dskres: dskres.s sop.s dskio.s
 $(BINDIR)/b: bl.s b.s bi.s
 	$(AS) $(ASARGS) -o $@ $^
 # ===== Filesystem =====
-image.fs: a.out proto $(BINDIR)/init $(BINDIR)/sh $(BINDIR)/ls $(BINDIR)/cat $(BINDIR)/as $(BINDIR)/chmod $(BINDIR)/chown $(BINDIR)/ed $(BINDIR)/cp $(BINDIR)/mv $(BINDIR)/uname $(BINDIR)/chrm $(BINDIR)/adm $(BINDIR)/dskio $(BINDIR)/dsksav $(BINDIR)/dskres $(BINDIR)/dsw $(BINDIR)/rm $(BINDIR)/stat $(BINDIR)/utm $(BINDIR)/b $(BINDIR)/fort7 $(BINDIR)/fort8 $(BINDIR)/fort9 $(BINDIR)/roff $(BINDIR)/chess
+image.fs: a.out proto $(BINDIR)/init $(BINDIR)/sh $(BINDIR)/ls $(BINDIR)/cat $(BINDIR)/as $(BINDIR)/chmod $(BINDIR)/chown $(BINDIR)/ed $(BINDIR)/cp $(BINDIR)/mv $(BINDIR)/uname $(BINDIR)/chrm $(BINDIR)/adm $(BINDIR)/dskio $(BINDIR)/dsksav $(BINDIR)/dskres $(BINDIR)/dsw $(BINDIR)/rm $(BINDIR)/stat $(BINDIR)/utm $(BINDIR)/b $(BINDIR)/fort7 $(BINDIR)/fort8 $(BINDIR)/fort9 $(BINDIR)/roff $(BINDIR)/chess $(BINDIR)/db $(BINDIR)/mail
 	$(MKFS) -k a.out proto
 # ===== Run in SIMH =====
 run: all

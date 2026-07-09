@@ -35,9 +35,13 @@ dd           drwr- -1 4
 	roff     frwr- -1 bin/roff
 	chess    frwr- -1 bin/chess
 	adm      frwr- -1 bin/adm
+	db       frwr- -1 bin/db
+	mail     frwr- -1 bin/mail
         $
     ahr      drwr- 12
       system l----  3
+      spool  l----  5
+      man    l----  9
       sop.s        frwr- 12 sop.s
       jun1.s       frwr- 12 jun1.s
       jun2.s       frwr- 12 jun2.s
@@ -53,8 +57,11 @@ dd           drwr- -1 4
       $
     sed      drwr- 14
       system l----  3
+      spool  l----  5
+      man    l----  9
       mv.s         frwr- 14 mv.s
       cp.s         frwr- 14 cp.s
+      ls.s         frwr- 14 ls.s
       as.s 	   frwr- 14 as.s
       sh.s         frwr- 14 sh.s
       init.s       frwr- 14 init.s
@@ -70,12 +77,28 @@ dd           drwr- -1 4
       fort9.s      frwr- 14 fort9.s
       hello.f      frwr- 14 hello.f
       stdrt.b      frwr- 14 stdrt.b
+      chmod.s      frwr- 14 chmod.s
+      chown.s      frwr- 14 chown.s
+      chrm.s       frwr- 14 chrm.s
+      rm.s         frwr- 14 rm.s
+      roff.s       frwr- 14 roff.s
+      ed1.s        frwr- 14 ed1.s
+      ed2.s        frwr- 14 ed2.s
+      dskio.s      frwr- 14 dskio.s
+      dsksav.s     frwr- 14 dsksav.s
+      dskres.s     frwr- 14 dsksav.s
+      dsw.s        frwr- 14 dsw.s
+      utm.s        frwr- 14 utm.s
+      stat.s       frwr- 14 stat.s
+      adm.s        frwr- 14 adm.s
+      db.s         frwr- 14 db.s
       $
-    spool    drwrw -1
+    spool    drwrw -1 5
       system l---- 3
       motd	   frwr- -1 motd
+      leaflet7     frwr- -1 leaflet7
       $
-    man      drwrw -1
+    man      drwrw -1 9
       system l---- 3
       stdrt.3      frwr- -1 stdrt.3
       cat.1        frwr- -1 cat.1
