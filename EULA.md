@@ -1,4 +1,4 @@
-# End User License Agreement (TODO)
+# End User License Agreement
 ## JUNIX v0 Distribution
 
 **Effective Date:** 5th July, 2026
@@ -62,9 +62,9 @@ ETNT's original work.
 Subject to your compliance with this Agreement, ETNT grants you a
 [choose one: perpetual / time-limited], [choose one: non-exclusive /
 exclusive], [choose one: royalty-free / paid], non-transferable license to:
-- Use the Distribution for [personal / educational / commercial] purposes;
-- [Modify the Distribution for your own use — yes/no];
-- [Redistribute the Distribution — yes/no, and under what conditions];
+- Use the Distribution for [personal / educational] purposes;
+- [Modify the Distribution for your own use — yes];
+- [Redistribute the Distribution — no];
 - [Use the "JUNIX" name for derivative works — yes/no].
 
 ### 5. Restrictions
