@@ -4,9 +4,9 @@ start:
         -1
         sys intrp
 
-        sys chdir; spool
-        spa
-          jmp badfile
+        "sys chdir; spool
+        "spa
+        "  jmp badfile
 
         sys open; mailbox; 0
         spa

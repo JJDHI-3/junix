@@ -9,7 +9,7 @@ BINDIR  = bin
 # ===== Kernel sources =====
 KERNEL = sop.s jun1.s jun2.s jun3.s jun4.s jun5.s jun6.s jun7.s jun8.s
 # ===== Userland binaries =====
-CMD = init sh ls cat as chmod chown mv cp uname chrm adm dsw rm stat utm chess roff fort7 fort8 fort9 db mail
+CMD = init sh ls cat as chmod chown mv cp uname chrm adm dsw rm stat utm chess roff fort7 fort8 fort9 db mail ln
 # Declare non-file targets as PHONY
 .PHONY: all dirs kernel run clean selfhost
 # ===== Default =====
@@ -46,6 +46,10 @@ $(BINDIR)/dskres: dskres.s sop.s dskio.s
 	$(AS) $(ASARGS) -o $@ $^
 $(BINDIR)/ttt: ttt1.s ttt2.s
 	$(AS) $(ASARGS) -o $@ $^
+
+$(BINDIR)/st: fop.s st1.s st2.s st3.s st4.s st5.s st6.s st7.s
+	$(AS) $(ASARGS) -o $@ $^
+
 # Fixed: bl.s (runtime startup/IO code) must be assembled FIRST -- it holds
 # the entry jump and the .read/.write/.flush/.fout routines that b.s calls
 # via extrn. Listing it last (as b.s bi.s bl.s) put b.s's code at address 0
@@ -54,7 +58,7 @@ $(BINDIR)/ttt: ttt1.s ttt2.s
 $(BINDIR)/b: bl.s b.s bi.s
 	$(AS) $(ASARGS) -o $@ $^
 # ===== Filesystem =====
-image.fs: a.out proto $(BINDIR)/init $(BINDIR)/sh $(BINDIR)/ls $(BINDIR)/cat $(BINDIR)/as $(BINDIR)/chmod $(BINDIR)/chown $(BINDIR)/ed $(BINDIR)/cp $(BINDIR)/mv $(BINDIR)/uname $(BINDIR)/chrm $(BINDIR)/adm $(BINDIR)/dskio $(BINDIR)/dsksav $(BINDIR)/dskres $(BINDIR)/dsw $(BINDIR)/rm $(BINDIR)/stat $(BINDIR)/utm $(BINDIR)/b $(BINDIR)/fort7 $(BINDIR)/fort8 $(BINDIR)/fort9 $(BINDIR)/roff $(BINDIR)/chess $(BINDIR)/db $(BINDIR)/mail $(BINDIR)/ttt
+image.fs: a.out proto $(BINDIR)/init $(BINDIR)/sh $(BINDIR)/ls $(BINDIR)/cat $(BINDIR)/as $(BINDIR)/chmod $(BINDIR)/chown $(BINDIR)/ed $(BINDIR)/cp $(BINDIR)/mv $(BINDIR)/uname $(BINDIR)/chrm $(BINDIR)/adm $(BINDIR)/dskio $(BINDIR)/dsksav $(BINDIR)/dskres $(BINDIR)/dsw $(BINDIR)/rm $(BINDIR)/stat $(BINDIR)/utm $(BINDIR)/b $(BINDIR)/fort7 $(BINDIR)/fort8 $(BINDIR)/fort9 $(BINDIR)/roff $(BINDIR)/chess $(BINDIR)/db $(BINDIR)/mail $(BINDIR)/ttt $(BINDIR)/st $(BINDIR)/ln
 	$(MKFS) -k a.out proto
 # ===== Run in SIMH =====
 run: all

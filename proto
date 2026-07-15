@@ -37,13 +37,15 @@ dd           drwr- -1 4
 	adm      frwr- -1 bin/adm
 	db       frwr- -1 bin/db
 	mail     frwr- -1 bin/mail
-	op.s     frwr- -1 op.s
 	ttt      frwr- -1 bin/ttt
+	st       frwr- -1 bin/st
+	ln       frwr- -1 bin/ln
         $
     ahr      drwr- 12
       system l----  3
       spool  l----  5
       man    l----  9
+      op.s         frwr- 12 op.s 100
       sop.s        frwr- 12 sop.s
       jun1.s       frwr- 12 jun1.s
       jun2.s       frwr- 12 jun2.s
@@ -61,6 +63,7 @@ dd           drwr- -1 4
       system l----  3
       spool  l----  5
       man    l----  9
+      op.s   l----  100
       mv.s         frwr- 14 mv.s
       cp.s         frwr- 14 cp.s
       ls.s         frwr- 14 ls.s
@@ -95,6 +98,15 @@ dd           drwr- -1 4
       db.s         frwr- 14 db.s
       ttt1.s       frwr- 14 ttt1.s
       ttt2.s       frwr- 14 ttt2.s
+      st1.s        frwr- 14 st1.s
+      st2.s        frwr- 14 st2.s
+      st3.s        frwr- 14 st3.s
+      st4.s        frwr- 14 st4.s
+      st5.s        frwr- 14 st5.s
+      st6.s        frwr- 14 st6.s
+      st7.s        frwr- 14 st7.s
+      ind.b        frwr- 14 ind.b
+      lcase.b      frwr- 14 lcase.b
       $
     spool    drwrw -1 5
       system l---- 3
