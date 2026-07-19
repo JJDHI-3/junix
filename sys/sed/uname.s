@@ -1,4 +1,4 @@
-" uname.s -- junix
+" uname -- junix
 " exercises only the write/exit syscalls
 
 start:

@@ -51,6 +51,7 @@ o15: 015
 o17: 017
 o20: 020
 o33: 033
+o37: 037          " new: owner rw (o17) | directory bit (o20), for mkdd
 o40: 040
 o55: 055
 o77: 077

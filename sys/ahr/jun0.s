@@ -22,5 +22,5 @@ poll:
 
 rd_op:  0300000           " read-function opcode (address-field low bits)
 go_bit: 02000             " start/go command bit
-trk:    0                 " target track (0-9 → physical tracks 180-189;
+trk:    0                 " target track (0-9 -> physical tracks 180-189;
                           " set before assembling/running)

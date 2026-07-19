@@ -1,0 +1,5 @@
+as trysys.s sop.s op.s
+rn a.out trysys
+as maksys.s sop.s op.s
+rn a.out maksys
+as jun1.s jun2.s jun3.s jun4.s jun5.s jun6.s jun7.s jun8.s sop.s

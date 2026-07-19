@@ -1,4 +1,4 @@
-" tm -- time in JUNIX
+" utm -- time in JUNIX
 
    sys time
    cll
