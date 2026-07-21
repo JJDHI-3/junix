@@ -59,13 +59,11 @@ ETNT's original work.
 
 ### 4. Grant of License
 
-Subject to your compliance with this Agreement, ETNT grants you a
-[choose one: perpetual / time-limited], [choose one: non-exclusive /
-exclusive], [choose one: royalty-free / paid], non-transferable license to:
+Subject to your compliance with this Agreement, ETNT grants you a perpetual, non-exclusive, royalty-free, non-transferable license to:
 - Use the Distribution for [personal / educational] purposes;
 - [Modify the Distribution for your own use — yes];
 - [Redistribute the Distribution — no];
-- [Use the "JUNIX" name for derivative works — yes/no].
+- [Use the "JUNIX" name for derivative works — no].
 
 ### 5. Restrictions
 

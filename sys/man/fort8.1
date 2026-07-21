@@ -1,99 +1,170 @@
-.oh '7/8/26''FORT8(I)'
+.oh '7/19/26''FORT8(I)'
 .ta 18 21
-NAME	fort8 -- fortran compiler, pass 2 (parser)
+NAME    fort8 -- fortran compiler, pass 2 (parser)
 .sp
-SYNOPSIS	
+SYNOPSIS
 .ul
 fort8
 .sp
-DESCRIPTION	
+DESCRIPTION
 .ul
 fort8
-	is the second of three passes making up the
-	fortran compiler (see
+        is the second of three passes making up the
+        fortran compiler (see
 .ul
-	fort7
-	and
+        fort7
+        and
 .ul
-	fort9).
-	It reads, on the standard input, the token stream
-	produced by
+        fort9).
+        It reads, on the standard input, the token stream
+        produced by
 .ul
-	fort7,
-	and writes, on the standard output, a stream of
-	intermediate-code (IR) records describing the
-	arithmetic and assignments found in each statement.
+        fort7,
+        and writes, on the standard output, a stream of
+        intermediate-code (IR) records describing the
+        arithmetic, assignments, and control flow found in
+        the program.
 .sp
-	Tokens are accumulated left to right within a
-	statement. A value token (N or V) is folded into a
-	running accumulator; when a pending operator is
-	already on hand, the accumulator, the operator, and
-	the new value are reduced immediately, producing an
+        Expressions are parsed with real operator
+        precedence (* and / bind tighter than + and -) and
+        arbitrarily nested parentheses, via a standard
+        operator-precedence (shunting-yard) scheme: a value
+        stack holding (kind,value) pairs - kind being 0 for
+        a constant, 1 for a Fortran variable, or 2 for a
+        compiler-generated temporary - and a parallel stack
+        of pending operator characters. A unary minus (a '-'
+        seen where a value is expected: at the start of an
+        expression, just after '(', or just after another
+        operator) is turned into a synthetic "0 -" by
+        pushing a zero constant first. Each reduction
+        produces an
 .ul
-	O
-	(operate) record of the form
-.sp
-.ul
-		O  op-char  left-operand  right-operand  result
-.sp
-	where
-.ul
-	result
-	names a new temporary, allocated in order (t0, t1,
-	...) for each reduction within the statement. The
-	temporary becomes the accumulator for any further
-	operators later in the same statement, so that
-	expressions with more than one operator are reduced
-	strictly left to right with no operator precedence.
-.sp
-	An operator token whose character is
-.ul
-	=
-	is treated specially: it closes off the left-hand
-	side of an assignment, saving the current accumulator
-	as the assignment target and resetting the
-	accumulator to zero for the right-hand side. All
-	other operator characters (+, -, or anything else)
-	are simply remembered as the pending operator for the
-	next reduction.
-.sp
-	At end of line, if an assignment target was recorded,
-	fort8 writes an
-.ul
-	S
-	(store) record
+        O
+        (operate) record
 .sp
 .ul
-		S  target  value
+                O  op-char  l-kind  l-val  r-kind  r-val  res-kind  res-val
 .sp
-	giving the final accumulated value to be stored into
-	the target. The accumulator, pending operator,
-	assignment target, and temporary counter are then
-	reset for the next statement. Lines with no
-	assignment (and the IF and DO keyword tokens
-	themselves) produce no output and are otherwise
-	ignored; fort8 does not implement control flow.
-.sp
-	fort8 is meant to sit in the middle of the compiler
-	pipe:
+        (res-kind is always 2; res-val is the next unused
+        temporary within the statement, allocated in order).
+        An assignment's target is recorded when '=' is seen
+        and the statement's final value, once its expression
+        is fully reduced, is written out as an
+.ul
+        S
+        (store) record
 .sp
 .ul
-		fort7 <source.f | fort8 | fort9 >source.s
+                S  target-kind  target-val  src-kind  src-val
 .sp
-FILES	--
 .sp
-SEE ALSO	fort7, fort9
+        A statement label (an S token from fort7) is passed
+        through as a
+.ul
+        B
+        (label) record naming the statement number, so
+.ul
+        fort9
+        can define a matching assembler label for GOTO and
+        IF targets to reach.
 .sp
-DIAGNOSTICS	None. End of file (or a short read) on the
-	standard input causes fort8 to flush any outstanding
-	assignment and exit quietly.
+        GOTO is always followed by a bare statement number
+        (never an expression) and produces a
+.ul
+        J
+        (jump) record naming that label.
 .sp
-BUGS	There is no operator precedence; all operators in
-	a statement bind left to right in the order they
-	appear. IF and DO tokens are silently discarded, so
-	control-flow statements are not compiled correctly.
-	At most ten temporaries (t0-t9) are available per
-	statement, and reuse across statements is not
-	checked for overflow.
+        IF implements only the classical arithmetic form,
+.ul
+        IF (expr) L1,L2,L3,
+        branching to L1, L2, or L3 as expr is negative,
+        zero, or positive. Once the controlling expression's
+        parenthesis closes back to the top level, the three
+        comma-separated statement numbers are read directly
+        (bypassing the expression machinery, since they are
+        always bare numerals) and an
+.ul
+        A
+        (arithmetic-if) record is written:
 .sp
-OWNER	ahr
+.ul
+                A  e-kind  e-val  L1  L2  L3
+.sp
+        Logical IF ("IF (expr) statement", no label list) is
+        not implemented - see BUGS.
+.sp
+        DO parses
+.ul
+        DO L I = M1 , M2 [ , M3 ],
+        reading the closing label L and the loop variable I
+        directly, then M1/M2/M3 as ordinary expressions
+        (terminated by a comma, or - for M3, which may be
+        omitted and defaults to 1 - by end of line) via the
+        same expression machinery, comma handling being
+        otherwise unused by this grammar. This produces a
+.ul
+        DS
+        (do-start) record
+.sp
+.ul
+                DS  site  i-kind  i-val  m1-kind  m1-val  m2-kind  m2-val  m3-kind  m3-val
+.sp
+        where site is a small integer counting DO statements
+        in the order they were parsed, used only to let a
+.ul
+        fort9
+        - generated loop-start label pair off from
+        another's. The (L,site) pair is pushed onto an
+        internal DO stack. Every statement label is checked
+        against the top of that stack (and, since properly
+        nested loops may legally share one terminal label,
+        against however many further entries below it also
+        match) and each match pops its entry and emits a
+.ul
+        DE
+        (do-end) record naming that site, before the normal
+.ul
+        B
+        record for the label itself is written.
+.sp
+.ul
+                fort7 <source.f | fort8 | fort9 >source.s
+.sp
+FILES   --
+.sp
+SEE ALSO        fort7, fort9
+.sp
+DIAGNOSTICS     None. End of file (or a short read) on the
+        standard input causes fort8 to finish any statement
+        in progress and exit quietly.
+.sp
+BUGS    Logical IF, computed GOTO, and assigned GOTO are not
+        implemented; only unconditional GOTO and the
+        three-way arithmetic IF exist. GO TO written as two
+        words is not recognized (see fort7.1). CONTINUE is
+        not specially recognized - it lexes as an ordinary
+        variable reference, which for a bare CONTINUE
+        statement produces no code, but wastes a symbol-
+        table and (eventually) a storage-cell entry.
+.sp
+        The DO and IF-label-list grammars are read with no
+        validation - a malformed statement (wrong token
+        where a comma, variable, or number was expected)
+        is not diagnosed and produces IR built from whatever
+        was actually there, consistent with this compiler's
+        longstanding no-error-recovery policy.
+.sp
+        The value stack and operator stack are each fixed at
+        16 entries; deeply nested parenthesized expressions
+        are not checked for overflow. The DO stack holds at
+        most 8 simultaneously open loops. Fewer than ten
+        temporaries are exercised per statement in ordinary
+        use, but the IR format itself does not limit the
+        count, and reuse of temporary numbers across
+        unrelated statements is not checked for overflow.
+.sp
+        Arrays, subprograms, and I/O statements are not
+        recognized - see fort9.1 for the corresponding gaps
+        in code generation.
+.sp
+OWNER   ahr

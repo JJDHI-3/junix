@@ -1,76 +1,135 @@
-.oh '7/8/26''FORT7(I)'
+.oh '7/19/26''FORT7(I)'
 .ta 18 21
-NAME	fort7 -- fortran compiler, pass 1 (lexical analyzer)
+NAME    fort7 -- fortran compiler, pass 1 (lexical analyzer)
 .sp
-SYNOPSIS	
+SYNOPSIS
 .ul
 fort7
 .sp
-DESCRIPTION	
+DESCRIPTION
 .ul
 fort7
-	is the first of three passes making up the
-	fortran compiler (see
+        is the first of three passes making up the
+        fortran compiler (see
 .ul
-	fort8
-	and
+        fort8
+        and
 .ul
-	fort9).
-	It reads a Fortran source program from the standard
-	input and writes a stream of packed tokens on the
-	standard output, one token per statement element.
+        fort9),
+        loosely modelled on the pass structure of the
+        PDP-11 UNIX v6 fortran (f1-f4).
+        It reads a Fortran source program from the standard
+        input and writes a stream of packed tokens on the
+        standard output, one token per statement element.
 .sp
-	Input is read one character at a time. Blanks are
-	discarded; each newline produces an end-of-line
-	token. Characters are classified and reduced to four
-	kinds of token:
-.sp
-.ul
-		N	a numeral (single digit 0-9)
-.ul
-		V	an identifier (single letter, not IF or DO)
-.ul
-		P	an operator or punctuation character
-.ul
-		F	the keyword IF
-.ul
-		D	the keyword DO
-.ul
-		L	end of line
-.ul
-		E	end of file
-.sp
-	Each of the N, V, and P tokens is immediately followed
-	on the output by a second word giving the character's
-	7-bit value, shifted left 9 bits. Recognition of IF
-	and DO requires one character of lookahead; if the
-	letter following an I or D turns out not to complete
-	the keyword, both characters are pushed out as
-	ordinary V tokens and the lookahead character is
-	re-used as the start of the next token.
-.sp
-	fort7 knows nothing of Fortran grammar, statement
-	numbers, or multi-character identifiers; only single
-	decimal digits and single letters are recognized as
-	values. It is intended to be run at the head of a
-	pipe, e.g.
+        Input is read one character at a time. Blanks are
+        discarded; each newline produces an end-of-line
+        token. Characters are classified and reduced to
+        eight kinds of token:
 .sp
 .ul
-		fort7 <source.f | fort8 | fort9 >source.s
+                N       a numeral (unsigned decimal integer)
+.ul
+                V       an identifier (not IF, DO, or GOTO)
+.ul
+                S       a statement label
+.ul
+                P       an operator or punctuation character
+.ul
+                F       the keyword IF
+.ul
+                D       the keyword DO
+.ul
+                G       the keyword GOTO
+.ul
+                L       end of line
+.ul
+                E       end of file
 .sp
-FILES	--
+        A numeral may run to any number of digits; its
+        binary value is accumulated and follows the N (or
+        S) token as a single raw payload word. An identifier
+        may run to any number of characters, of which the
+        first six are significant, per usual Fortran
+        practice; it is looked up in an internal symbol
+        table, assigning it the next unused index if not
+        already present, and that index follows the V token
+        as a raw payload word. A P token is followed, as
+        before, by the character's 7-bit value shifted left
+        9 bits.
 .sp
-SEE ALSO	fort8, fort9, cat
+        Recognition of IF, DO, and GOTO requires no
+        lookahead trickery: an identifier is gathered in
+        full before being classified, then simply compared,
+        character for character, against the three keywords;
+        any other identifier is an ordinary V token,
+        regardless of length.
 .sp
-DIAGNOSTICS	None. Characters that are neither digit,
-	letter, blank, nor newline are passed through as
-	P tokens without complaint. End of file on the
-	standard input is signalled by a single E token,
-	after which fort7 exits.
+        fort7 tracks whether the token it is about to emit
+        is the first one of a new statement (the state is
+        set true at start of program and after every L
+        token, false after every other token). A numeral
+        seen in that position is a statement label (S) and
+        not a numeral constant (N); this is fort7's
+        approximation of Fortran's columns-1-5 label field,
+        since fort7 has no notion of column position at all
+        - see BUGS.
 .sp
-BUGS	Identifiers and numbers are limited to one
-	character; there is no provision for multi-digit
-	numbers, multi-letter names, comments, or
-	statement labels.
+        fort7 still knows nothing of Fortran grammar beyond
+        this; it recognizes numerals, identifiers, keywords,
+        and now statement labels, keeps a symbol table, and
+        produces a flat token stream. It is intended to be
+        run at the head of a pipe, e.g.
 .sp
-OWNER	ahr
+.ul
+                fort7 <source.f | fort8 | fort9 >source.s
+.sp
+FILES   --
+.sp
+SEE ALSO        fort8, fort9, cat
+.sp
+DIAGNOSTICS     None. Characters that are neither digit,
+        letter, blank, nor newline are passed through as
+        P tokens without complaint. End of file on the
+        standard input is signalled by a single E token,
+        after which fort7 exits.
+.sp
+        The internal N/V/S payload words carry raw binary
+        values, not printable characters; a value of, say,
+        0 is legitimately encoded as an all-zero word. This
+        is unlike the P-token payload and the token tags
+        themselves, which remain ASCII-packed so that
+        printable text still round-trips correctly through
+        sys write/read's byte-skipped-if-zero convention.
+.sp
+BUGS    Identifiers beyond the sixth character are
+        significant only for length (needed to rule out
+        keywords), not identity: two names agreeing in their
+        first six characters collide in the symbol table.
+        The symbol table holds at most 64 distinct
+        identifiers per program and does not check for
+        overflow.
+.sp
+        There is no column-position awareness at all, so a
+        numeral is treated as a label purely by virtue of
+        being the first token on a line; a source program
+        relying on Fortran's traditional fixed columns
+        (label in 1-5, statement starting at 7, continuation
+        marked in column 6, 'C' in column 1 for a comment
+        line) will not be read as intended. Comments and
+        continuation lines are not recognized at all.
+.sp
+        GO TO written as two words is not recognized, only
+        the single identifier GOTO; computed and assigned
+        GOTO are not implemented. CONTINUE is not treated
+        specially - it is lexed as an ordinary (unused)
+        variable name, which is harmless but wasteful.
+.sp
+        Arrays, subprograms (SUBROUTINE, FUNCTION, CALL),
+        and I/O statements (READ, WRITE, FORMAT) are not
+        recognized as anything other than ordinary
+        identifiers and operators; see fort8.1 and fort9.1
+        for the corresponding limits in the later passes.
+.sp
+OWNER   ahr
+
