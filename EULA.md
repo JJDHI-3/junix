@@ -108,7 +108,7 @@ regard to conflict-of-law principles.
 
 ---
 
-**Note:** This is a template, not legal advice. ETNT is not a
+**Note:** ETNT is not a
 lawyer. For a distribution with real stakes (public release, commercial
 use, etc.), have an actual IP attorney review Sections 3–5, since what
 you can restrict depends on whether the underlying UNIX v0 code turns
